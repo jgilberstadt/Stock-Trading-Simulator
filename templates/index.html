@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    User Stocks
+{% endblock %}
+
+{% block main %}
+    <form>
+        <div class="section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Symbol</th>
+                        <th>Shares</th>
+                        <th>Price</th>
+                        <th>Total value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in symbols %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.symbol }}</td>
+                            <td>{{ row.shares }}</td>
+                            <td>{{ row.price }}</td>
+                            <td>{{ row.total }}</td>
+                         </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Current Balance</th>
+                        <th>Grand Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ cash }}</td>
+                        <td>{{ sum }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </form>
+{% endblock %}

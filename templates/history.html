@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <form>
+        <div class="section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Symbol</th>
+                        <th>Shares</th>
+                        <th>Price</th>
+                        <th>Date</th>
+                        <th>Bought or Sold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in stocks %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.symbol }}</td>
+                            <td>{{ row.shares }}</td>
+                            <td>{{ row.price }}</td>
+                            <td>{{ row.time }}</td>
+                            <td>{{ row.type }}</td>
+                         </tr>
+                    {% endfor %}
+                </tbody>
+        </div>
+    </form>
+{% endblock %}
